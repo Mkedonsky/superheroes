@@ -23,7 +23,7 @@ jobs:
       - name: Create empty build-only environment
         run: cp .env.example .env
       - name: Resolve dependencies
-        run: flutter pub upgrade
+        run: flutter pub get
       - name: Analyze application
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - name: Verify Android build
