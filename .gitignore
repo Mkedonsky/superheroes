@@ -1,0 +1,52 @@
+# Environment secrets
+.env
+**/.env
+
+# Dart / Flutter
+.dart_tool/
+.packages
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# macOS
+.DS_Store
+
+# Android generated/local files
+android/local.properties
+android/.gradle/
+android/captures/
+android/key.properties
+
+# iOS generated files
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+
+# macOS generated files
+macos/Flutter/ephemeral/
+macos/Flutter/GeneratedPluginRegistrant.swift
+
+# Test failure artifacts
+**/failures/*.png
+
+# Generated Flutter platform files
+android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+ios/Runner/GeneratedPluginRegistrant.h
+ios/Runner/GeneratedPluginRegistrant.m
+ios/Flutter/ephemeral/
+
+# Local signing files
+**/*.jks
+**/*.keystore
+**/key.properties
+**/local.properties
+**/GeneratedPluginRegistrant.*
+**/ephemeral/
