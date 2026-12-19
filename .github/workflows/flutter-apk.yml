@@ -1,7 +1,9 @@
 name: Flutter Android debug
 on:
   push:
-    branches: [hometask_4]
+    branches: [hometask_4, master]
+  pull_request:
+    branches: [master]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,34 +18,21 @@ jobs:
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.50.3'
           channel: stable
-      - name: Prepare legacy checkout for diagnostic build
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('pubspec.yaml')
-          s = p.read_text().replace('>=2.12.0 <3.0.0', '>=2.12.0 <4.0.0')
-          s = s.replace('  golden_toolkit: ^0.10.0\n', '').replace('  flutter_test:\n    sdk: flutter\n', '').replace('  network_image_mock: ^2.0.1\n', '')
-          p.write_text(s)
-          Path('.env').touch()
-          PY
-          flutter create --no-pub --platforms=android --org com.example --project-name superheroes --android-language kotlin .
-      - name: Prepare Android manifest
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('android/app/src/main/AndroidManifest.xml')
-          s = p.read_text()
-          s = s.replace(' package="com.example.superheroes"', '')
-          if 'android:exported=' not in s:
-              s = s.replace('android:name=".MainActivity"', 'android:name=".MainActivity" android:exported="true"')
-          if 'android.permission.INTERNET' not in s:
-              s = s.replace('<application', '<uses-permission android:name="android.permission.INTERNET" />\n    <application', 1)
-          p.write_text(s)
-          PY
-      - run: flutter pub get
-      - run: flutter build apk --debug
+      - name: Create empty build-only environment
+        run: cp .env.example .env
+      - name: Resolve dependencies
+        run: flutter pub upgrade
+      - name: Analyze application
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Verify Android build
+        run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
         with:
           name: superheroes-debug
           path: build/app/outputs/flutter-apk/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolved-pubspec-lock
+          path: pubspec.lock

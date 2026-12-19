@@ -5,7 +5,7 @@ import 'biography.dart';
 
 part 'superhero.g.dart';
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class Superhero {
   final String id;
   final String name;

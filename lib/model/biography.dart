@@ -6,9 +6,11 @@ part 'biography.g.dart';
 
 @JsonSerializable()
 class Biography {
+  @JsonKey(name: 'full-name')
   final String fullName;
   final String alignment;
   final List<String> aliases;
+  @JsonKey(name: 'place-of-birth')
   final String placeOfBirth;
 
   Biography({
